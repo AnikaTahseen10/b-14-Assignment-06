@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { usePlan } from "@/hooks/usePlan";
 import Logo from "./Logo";
 
 const links = [
@@ -11,8 +12,7 @@ const links = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const planCount = 0;
-  const savedCount = 0;
+  const { plan, saved } = usePlan();
 
   return (
     <header className="border-b border-border">
@@ -44,13 +44,13 @@ export default function Navbar() {
           <Link href="/my-plan" className="flex items-center gap-2">
             Plan
             <span className="min-w-6 rounded-full bg-accent px-2 py-0.5 text-center text-xs font-bold text-black">
-              {planCount}
+              {plan.length}
             </span>
           </Link>
           <Link href="/my-plan" className="flex items-center gap-2 text-muted">
             Saved
             <span className="min-w-6 rounded-full border border-border px-2 py-0.5 text-center text-xs">
-              {savedCount}
+              {saved.length}
             </span>
           </Link>
         </div>
