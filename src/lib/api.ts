@@ -23,3 +23,23 @@ export async function getWorkouts(): Promise<Workout[]> {
 
   throw new Error("Could not load workouts from either API.");
 }
+
+export async function getWorkout(id: number): Promise<Workout | undefined> {
+  for (const url of API_URLS) {
+    try {
+      const res = await fetch(`${url}/${id}`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) continue;
+
+      const data = (await res.json()) as Partial<Workout> | null;
+      if (data?.id === id) return data as Workout;
+    } catch (error) {
+      console.error(`Could not load workout ${id}`, error);
+    }
+  }
+
+  const workouts = await getWorkouts();
+  return workouts.find((workout) => workout.id === id);
+}
