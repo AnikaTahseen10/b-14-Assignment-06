@@ -10,7 +10,7 @@ export default function WorkoutCard({ workout }: { workout: Workout }) {
       href={`/workouts/${workout.id}`}
       className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition hover:-translate-y-1 hover:border-accent/50"
     >
-      <div className="relative aspect-[2/1]">
+      <div className="relative aspect-2/1">
         <Image
           src={workout.image}
           alt={workout.name}

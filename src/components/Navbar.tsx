@@ -19,7 +19,7 @@ export default function Navbar() {
       <nav className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-y-3 px-4 py-4 sm:px-6 md:grid-cols-3">
         <Logo />
 
-        <ul className="order-3 col-span-2 flex justify-center gap-2 md:order-none md:col-span-1">
+        <ul className="order-3 col-span-2 flex justify-center gap-2 md:order-0 md:col-span-1">
           {links.map(({ href, label }) => {
             const active = pathname === href;
             return (

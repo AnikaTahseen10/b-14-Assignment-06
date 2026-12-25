@@ -27,7 +27,7 @@ export default async function WorkoutPage({
 
   return (
     <main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2">
-      <div className="relative aspect-[4/5] w-full self-start overflow-hidden rounded-2xl">
+      <div className="relative aspect-4/5 w-full self-start overflow-hidden rounded-2xl">
         <Image
           src={workout.image}
           alt={workout.name}
